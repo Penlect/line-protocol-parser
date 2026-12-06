@@ -2,9 +2,11 @@
 
 name: Build and upload to PyPI
 
-# Build on every branch push, tag push, pull request, and published release:
+# Build on pushes to master, pull requests, and published releases:
 on:
   push:
+    branches:
+      - master
   pull_request:
   release:
     types:
