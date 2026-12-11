@@ -265,7 +265,7 @@ PyInit__line_protocol_parser(void){
         return NULL;
     }
     LineFormatError = PyErr_NewExceptionWithDoc(
-        "_line_protocol_parser.LineFormatError", LineFormatError__doc__, NULL, NULL);
+        "line_protocol_parser.LineFormatError", LineFormatError__doc__, NULL, NULL);
     Py_XINCREF(LineFormatError);
     if (PyModule_AddObject(module, "LineFormatError", LineFormatError) < 0){
         Py_XDECREF(LineFormatError);

@@ -9,6 +9,7 @@ an explicit ``0`` timestamp.
 # Built-in imports
 from sys import float_info
 import math
+import pickle
 import unittest
 
 # Project
@@ -655,6 +656,13 @@ class TestPoint(unittest.TestCase):
             parse_line('m,t=a\nb f=1 0')
 
     # TEST ERRORS
+    def test_line_format_error_pickle_round_trip(self):
+        with self.assertRaises(LineFormatError) as caught:
+            parse_line('m f=')
+        restored = pickle.loads(pickle.dumps(caught.exception))
+        self.assertIs(type(restored), LineFormatError)
+        self.assertEqual(restored.args, caught.exception.args)
+
     def test_empty_line_error(self):
         with self.assertRaisesRegex(LineFormatError, 'empty string'):
             parse_line('')
