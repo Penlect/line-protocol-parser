@@ -1,3 +1,11 @@
+line-protocol-parser (2.0.2-1) UNRELEASED; urgency=medium
+
+  * Update to upstream 2.0.2. Duplicate field keys now keep the last value.
+  * Preserve LineFormatError when passing exceptions between Python
+    processes.
+
+ -- Daniel Andersson <daniel.4ndersson@gmail.com>  Fri, 11 Dec 2026 23:02:00 +0100
+
 line-protocol-parser (2.0.0-1) stable; urgency=medium
 
   * Align the single-line parser more closely with archived InfluxDB
